@@ -1,0 +1,123 @@
+availableMaintenanceVersions:
+- POSTGRES_18_6.R20260712.01_10
+backendType: SECOND_GEN
+connectionName: church-register-mvp-budget:asia-south1:churchregister2026
+createTime: '2026-07-21T16:04:33.739Z'
+databaseInstalledVersion: POSTGRES_18_4
+databaseVersion: POSTGRES_18
+etag: 9901acb6beb9836f1db8548f6e26fbe7a0248466c54f1c4ae75af02a073c6e2a
+gceZone: asia-south1-c
+geminiConfig:
+  activeQueryEnabled: false
+  entitled: false
+  googleVacuumMgmtEnabled: false
+  indexAdvisorEnabled: false
+  oomSessionCancelEnabled: true
+includeReplicasForMajorVersionUpgrade: false
+instanceType: CLOUD_SQL_INSTANCE
+ipAddresses:
+- ipAddress: 34.47.223.101
+  type: PRIMARY
+- ipAddress: 34.14.206.177
+  type: OUTGOING
+kind: sql#instance
+maintenanceVersion: POSTGRES_18_4.R20260319.07_22
+name: churchregister2026
+project: church-register-mvp-budget
+region: asia-south1
+satisfiesPzi: true
+selfLink: https://sqladmin.googleapis.com/sql/v1beta4/projects/church-register-mvp-budget/instances/churchregister2026
+serverCaCert:
+  cert: |-
+    -----BEGIN CERTIFICATE-----
+    MIIDcTCCAlmgAwIBAgIBADANBgkqhkiG9w0BAQsFADBwMS0wKwYDVQQuEyRmNjAw
+    ZDRhOC1kZmE1LTRjMTctODExNy01ZTkzOGI0NzMxM2YxHDAaBgNVBAMTE0Nsb3Vk
+    IFNRTCBTZXJ2ZXIgQ0ExFDASBgNVBAoTC0dvb2dsZSwgSW5jMQswCQYDVQQGEwJV
+    UzAeFw0yNjA3MjExNjA0MzVaFw0zNjA3MTgxNjA1MzVaMHAxLTArBgNVBC4TJGY2
+    MDBkNGE4LWRmYTUtNGMxNy04MTE3LTVlOTM4YjQ3MzEzZjEcMBoGA1UEAxMTQ2xv
+    dWQgU1FMIFNlcnZlciBDQTEUMBIGA1UEChMLR29vZ2xlLCBJbmMxCzAJBgNVBAYT
+    AlVTMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3BfWg6hbiSaD53Yu
+    kalXOzQYo4NCgfeHarPUM7u8vHj0J6Fqn039/q25fypbVQ0TCKHWEahlPdo4U6AJ
+    Fuoj0FEAfuVr2G7wx2J+h6UowUfvqE82xJSZiAAZA4Ago8JpVIi7UAEjKskuyJWe
+    vVFIKfHZjzhAU2ykEBDEFCri+pd19vTONxauUmtGxkUzynaAuXY0rNyZDxf65kFp
+    acGfzTRhmednwqwHCEUp+7q+pavn21e0v2ou7xIv9O+MVy210E02hzcxsUDZmGd3
+    Y6i9LRFAPy/t/Fa3XeGCtlv5jluLRYmq5hQgcQPSu9KDFMkpZY8uhieZzlxji/jn
+    rXpBiwIDAQABoxYwFDASBgNVHRMBAf8ECDAGAQH/AgEAMA0GCSqGSIb3DQEBCwUA
+    A4IBAQAX2Kog4rOaMlZljIXn/wAgJebQo6SZjbP7gLoYoPdT0IWjnGVNxdhqYRYT
+    F6zeetRsLNDzolPcd/gt/hRJ5dOchoqT15ZAK1UMmgk3nwpN1m7YpdBBoDVZrN36
+    qwKjkJrvLV3RJjvOeBj6bIIh2dlfKucJJe+47sGMHNEZPbqI1MELlP4WcIUGx0TW
+    IR5gIkTOT8HTJ/J5hHsfG/N4OaoqkvjSd1Hkbo9rCYuWunRmuyrTL0HmrJcnfTRu
+    O8XwB6CYhTcmiUfpF9XxmjpGAUyUpv4xj8W3pELZh75qEzFif6wTuH4q/lEDqeB/
+    Jqn4w4VhHuTu0fHE98eKUq/A+26P
+    -----END CERTIFICATE-----
+  certSerialNumber: '0'
+  commonName: C=US,O=Google\, Inc,CN=Cloud SQL Server CA,dnQualifier=f600d4a8-dfa5-4c17-8117-5e938b47313f
+  createTime: '2026-07-21T16:04:35.766Z'
+  expirationTime: '2036-07-18T16:05:35.766Z'
+  instance: churchregister2026
+  kind: sql#sslCert
+  sha1Fingerprint: cd121b151218be7ce0197e20755f8450368ccfbc
+serviceAccountEmailAddress: p220122764758-jq7w57@gcp-sa-cloud-sql.iam.gserviceaccount.com
+settings:
+  activationPolicy: ALWAYS
+  availabilityType: ZONAL
+  backupConfiguration:
+    backupRetentionSettings:
+      retainedBackups: 7
+      retentionUnit: COUNT
+    backupTier: STANDARD
+    enabled: true
+    kind: sql#backupConfiguration
+    location: asia
+    pointInTimeRecoveryEnabled: true
+    replicationLogArchivingEnabled: true
+    startTime: 15:00
+    transactionLogRetentionDays: 7
+    transactionalLogStorageState: CLOUD_STORAGE
+  connectorEnforcement: NOT_REQUIRED
+  dataDiskSizeGb: '10'
+  dataDiskType: PD_SSD
+  databaseFlags:
+  - name: cloudsql.iam_authentication
+    value: on
+  deletionProtectionEnabled: true
+  edition: ENTERPRISE
+  enableDataplexIntegration: true
+  enableGoogleMlIntegration: false
+  finalBackupConfig:
+    enabled: true
+    retentionDays: 30
+  insightsConfig: {}
+  ipConfiguration:
+    ipv4Enabled: true
+    message: Configuring authorized network or using CloudSQL auth proxy or language
+      connectors is a prerequisite for connecting to Public IP. Please refer to the
+      documentation for more details https://cloud.google.com/sql/docs/mysql/authorize-networks.
+    requireSsl: false
+    serverCaMode: GOOGLE_MANAGED_INTERNAL_CA
+    serverCertificateRotationMode: SERVER_CERTIFICATE_ROTATION_MODE_UNSPECIFIED
+    sslMode: ENCRYPTED_ONLY
+  kind: sql#settings
+  locationPreference:
+    kind: sql#locationPreference
+    zone: asia-south1-c
+  maintenanceWindow:
+    day: 0
+    hour: 0
+    kind: sql#maintenanceWindow
+    updateTrack: canary
+  passwordValidationPolicy:
+    complexity: COMPLEXITY_DEFAULT
+    disallowUsernameSubstring: true
+    enablePasswordPolicy: true
+    minLength: 8
+  pricingPlan: PER_USE
+  replicationLagMaxSeconds: 31536000
+  replicationType: SYNCHRONOUS
+  retainBackupsOnDelete: true
+  settingsVersion: '80'
+  storageAutoResize: true
+  storageAutoResizeLimit: '0'
+  tier: db-custom-2-8192
+sqlNetworkArchitecture: NEW_NETWORK_ARCHITECTURE
+state: RUNNABLE

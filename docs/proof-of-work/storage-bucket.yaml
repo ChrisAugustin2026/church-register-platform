@@ -1,0 +1,21 @@
+creation_time: 2026-07-23T13:10:22+0000
+default_storage_class: STANDARD
+generation: 1784812221394013269
+lifecycle_config:
+  rule:
+  - action:
+      type: Delete
+    condition:
+      age: 50
+location: ASIA-SOUTH1
+location_type: region
+metageneration: 3
+name: church-register-page-previews-220122764758
+public_access_prevention: inherited
+satisfies_pzs: true
+soft_delete_policy:
+  effectiveTime: '2026-07-23T13:10:22.222000+00:00'
+  retentionDurationSeconds: '604800'
+storage_url: gs://church-register-page-previews-220122764758/
+uniform_bucket_level_access: true
+update_time: 2026-07-23T13:18:29+0000

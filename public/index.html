@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Church Register Review Prototype</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Historical Church Register Digitisation</p>
+      <h1>Marriage Register Review</h1>
+    </div>
+    <div class="role-switch" aria-label="Role view">
+      <a class="segmented active" href="./?role=admin" data-view="admin">Admin</a>
+      <a class="segmented" href="./?role=reviewer" data-view="reviewer">Reviewer</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="session-strip" aria-label="Signed in user">
+      <strong id="sessionRole">Admin prototype</strong>
+      <span id="sessionDetail">Google login will replace this switch in the cloud version.</span>
+    </section>
+
+    <section class="dashboard" aria-label="Project status">
+      <article class="metric">
+        <span>1</span>
+        <label>Uploaded page</label>
+      </article>
+      <article class="metric">
+        <span>5</span>
+        <label>Marriage records</label>
+      </article>
+      <article class="metric">
+        <span>1</span>
+        <label>Assigned reviewer</label>
+      </article>
+      <article class="metric">
+        <span>0</span>
+        <label>Approved records</label>
+      </article>
+    </section>
+
+    <nav class="tabs" aria-label="Workspace sections">
+      <button class="tab active" type="button" data-panel="prep">1. Upload & Layout</button>
+      <button class="tab" type="button" data-panel="processing">2. AI Processing</button>
+      <button class="tab" type="button" data-panel="admin-record">3. Admin Review</button>
+      <button class="tab" type="button" data-panel="reviewer-record">Reviewer Record</button>
+    </nav>
+
+    <section class="panel active" id="prep">
+      <section class="upload-card">
+        <div>
+          <p class="eyebrow">Page Intake</p>
+          <h2>Upload register page</h2>
+          <p class="helper">Prototype sample loaded. In cloud this will upload the original image to Google Drive.</p>
+        </div>
+        <div class="upload-actions">
+          <label class="file-button">
+            <input id="pageUpload" type="file" accept="image/jpeg,image/png,image/webp" />
+            Choose Image
+          </label>
+          <span id="uploadStatus">Sample page: IMG20260714182628.jpg</span>
+        </div>
+      </section>
+
+      <div class="workspace workspace--prep">
+        <div class="image-stage">
+          <div class="stage-toolbar">
+            <span class="toolbar-label">View</span>
+            <button type="button" title="Zoom in">+</button>
+            <button type="button" title="Zoom out">-</button>
+            <button type="button" title="Rotate">↻</button>
+            <button type="button" title="Reset">Reset</button>
+          </div>
+          <div class="page-frame">
+            <img src="./assets/sample-marriage-register.jpg" alt="Sample marriage register page" />
+            <div class="overlay overlay--column c1"></div>
+            <div class="overlay overlay--column c2"></div>
+            <div class="overlay overlay--column c3"></div>
+          </div>
+        </div>
+
+        <aside class="side-panel side-panel--workflow">
+          <h2>Layout Actions</h2>
+          <p class="helper">Drag the header and record boxes on the image. Most pages only need Save Layout, Generate Reviewer Preview, then Continue to Processing.</p>
+          <details class="advanced-tools">
+            <summary>Advanced boundary tools</summary>
+            <p class="helper">Use these only when a page has a missing, extra, split, or merged marriage-record boundary.</p>
+            <div class="workflow-actions workflow-actions--secondary">
+              <button class="secondary" id="addRecordBtn" type="button" title="Create another record boundary when the page has an extra marriage entry.">Add Record</button>
+              <button class="secondary" id="splitRecordBtn" type="button" title="Divide the selected boundary into two records.">Split Selected</button>
+              <button class="secondary" id="mergeRecordBtn" type="button" title="Combine the selected boundary with the next one.">Merge With Next</button>
+            </div>
+          </details>
+          <div class="workflow-actions">
+            <button class="primary" id="saveLayoutBtn" type="button">Save Layout</button>
+            <button class="primary" id="generatePreviewBtn" type="button">Generate Reviewer Preview</button>
+            <button class="primary" id="goProcessingBtn" type="button">Continue to Processing</button>
+          </div>
+          <p id="layoutStatus" class="saved-state">Nothing saved yet.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="processing">
+      <div class="split">
+        <section class="quiet-section">
+          <h2>Admin Processing Run</h2>
+          <p class="notice">Choose exactly one provider and one model for this page. Reviewers will not see these controls.</p>
+          <div class="model-picker">
+            <label class="field">
+              <span>AI provider</span>
+              <select id="providerSelect">
+                <option>Mock Vision Provider</option>
+                <option>OpenAI</option>
+                <option>Google Gemini</option>
+                <option>Anthropic Claude</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Model</span>
+              <select id="modelSelect">
+                <option>mock-marriage-register-v1</option>
+                <option>gpt-vision-configured-later</option>
+                <option>gemini-vision-configured-later</option>
+                <option>claude-vision-configured-later</option>
+              </select>
+            </label>
+          </div>
+          <div class="run-card">
+            <dl>
+              <div><dt>Page</dt><dd>Zion Church, Volume 1905, Page 12</dd></div>
+              <div><dt>Provider</dt><dd id="selectedProviderLabel">Mock Vision Provider</dd></div>
+              <div><dt>Model</dt><dd id="selectedModelLabel">mock-marriage-register-v1</dd></div>
+              <div><dt>Run number</dt><dd>1</dd></div>
+              <div><dt>Expected records</dt><dd>5</dd></div>
+              <div><dt>Approved examples</dt><dd>2 record examples, 4 field examples</dd></div>
+            </dl>
+            <button class="primary" id="mockProcessBtn" type="button">Start Selected AI Run</button>
+          </div>
+        </section>
+
+        <section class="quiet-section">
+          <h2>Processing History</h2>
+          <ol class="timeline">
+            <li><strong>Run 1 created</strong><span>Pending Admin confirmation</span></li>
+            <li><strong>Validation</strong><span>Will warn if returned records differ from expected count.</span></li>
+            <li><strong>Working version</strong><span>Admin selects which completed run prefills records.</span></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" id="admin-record">
+      <div class="record-workspace record-workspace--stacked">
+        <section class="preview-stack">
+          <div class="record-header">
+            <div>
+              <p class="eyebrow">Source Evidence</p>
+              <h2>Page-specific header and selected entry</h2>
+            </div>
+            <span class="status">Same page crop</span>
+          </div>
+          <div class="aligned-preview">
+            <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Page-specific header crop" />
+            <img class="crop crop--record" src="./assets/sample-record-1-preview.jpg" alt="Selected marriage record crop" />
+          </div>
+          <div class="preview-controls">
+            <button type="button">-</button>
+            <button type="button">+</button>
+            <button type="button">Contrast</button>
+            <button type="button">Highlight Column</button>
+          </div>
+        </section>
+
+        <section class="field-editor">
+          <div class="record-header">
+            <div>
+              <p class="eyebrow">Admin Workspace</p>
+              <h2>Record 1 of 5</h2>
+              <p class="helper">These are mock prefilled values. In the real app they would appear only after an Admin starts one selected AI processing run.</p>
+            </div>
+            <span class="status">Admin Preliminary Review</span>
+          </div>
+          <div id="adminFields" class="fields"></div>
+          <div class="actions">
+            <button class="secondary" type="button">Assign Reviewer</button>
+            <button class="secondary" type="button">Request Changes</button>
+            <button class="primary" type="button">Approve Record</button>
+            <a class="primary link-button" href="./?role=reviewer">Open Reviewer Link</a>
+          </div>
+        </section>
+
+        <aside class="history">
+          <h2>Version History</h2>
+          <ol class="timeline">
+            <li><strong>Mock seed loaded</strong><span>Temporary sample values for UI demonstration only</span></li>
+            <li><strong>No AI processing completed</strong><span>A real run will require Admin confirmation and a connected provider</span></li>
+            <li><strong>Record assigned</strong><span>Reviewer: Mary R.</span></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="reviewer-record">
+      <div class="record-workspace record-workspace--stacked reviewer-only">
+        <section class="preview-stack">
+          <div class="record-header">
+            <div>
+              <p class="eyebrow">Assigned Source</p>
+              <h2>Header and selected entry stay at the top</h2>
+            </div>
+            <span class="status">Record 1 of 5</span>
+          </div>
+          <div class="aligned-preview">
+            <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Page-specific header crop" />
+            <img class="crop crop--record" src="./assets/sample-record-1-preview.jpg" alt="Selected marriage record crop" />
+          </div>
+          <div class="preview-controls">
+            <button type="button">Previous</button>
+            <button type="button">Next</button>
+            <button type="button">Contrast</button>
+          </div>
+        </section>
+
+        <section class="field-editor">
+          <div class="record-header">
+            <div>
+              <p class="eyebrow">Reviewer Workspace</p>
+              <h2>Record 1 of 5</h2>
+              <p class="helper">Reviewers see only assigned records and editable prefilled fields. No OCR or AI controls are shown here.</p>
+            </div>
+            <span class="status">Assigned</span>
+          </div>
+          <div id="reviewerFields" class="fields"></div>
+          <div class="saved-state">Draft saved at 18:42</div>
+          <div class="actions">
+            <button class="secondary" type="button">Save Draft</button>
+            <button class="primary" type="button">Submit to Admin</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">Reviewer Preview</p>
+          <h2 id="previewTitle">Header and five marriage-entry previews</h2>
+        </div>
+        <button class="secondary" id="closePreviewBtn" type="button">Close Preview</button>
+      </div>
+      <div class="preview-list">
+        <article class="reviewer-preview-item">
+          <h3>Record 1</h3>
+          <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Header crop for record 1" />
+          <img class="crop crop--record" src="./assets/sample-record-1-preview.jpg" alt="Record 1 crop" />
+        </article>
+        <article class="reviewer-preview-item">
+          <h3>Record 2</h3>
+          <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Header crop for record 2" />
+          <img class="crop crop--record" src="./assets/sample-record-2-preview.jpg" alt="Record 2 crop" />
+        </article>
+        <article class="reviewer-preview-item">
+          <h3>Record 3</h3>
+          <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Header crop for record 3" />
+          <img class="crop crop--record" src="./assets/sample-record-3-preview.jpg" alt="Record 3 crop" />
+        </article>
+        <article class="reviewer-preview-item">
+          <h3>Record 4</h3>
+          <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Header crop for record 4" />
+          <img class="crop crop--record" src="./assets/sample-record-4-preview.jpg" alt="Record 4 crop" />
+        </article>
+        <article class="reviewer-preview-item">
+          <h3>Record 5</h3>
+          <img class="crop crop--header" src="./assets/sample-header-preview.jpg" alt="Header crop for record 5" />
+          <img class="crop crop--record" src="./assets/sample-record-5-preview.jpg" alt="Record 5 crop" />
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="postProcessModal" role="dialog" aria-modal="true" aria-labelledby="postProcessTitle">
+    <div class="modal__panel modal__panel--narrow">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">AI Processing Complete</p>
+          <h2 id="postProcessTitle">Choose the next step for Page 12</h2>
+        </div>
+        <button class="secondary" id="closePostProcessBtn" type="button">Close</button>
+      </div>
+      <div class="next-step-grid">
+        <button class="primary" id="assignPageBtn" type="button">Assign Page to Reviewer</button>
+        <button class="secondary" id="assignRecordsBtn" type="button">Assign Individual Records</button>
+        <button class="secondary" id="adminReviewBtn" type="button">Open Admin Review</button>
+        <button class="secondary" id="nextPageBtn" type="button">Prepare Next Page</button>
+      </div>
+      <p id="postProcessStatus" class="saved-state">Mock AI readings are ready for Admin review or Reviewer assignment.</p>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20260715-ai-next-step"></script>
+</body>
+</html>

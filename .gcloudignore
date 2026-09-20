@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+npm-debug.log
+.env
+.env.local
+tsconfig.tsbuildinfo
+public/index.html
+public/app.js
+public/style.css

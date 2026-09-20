@@ -1,0 +1,32 @@
+{
+  "name": "church-register-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Milestone 0/1 scaffold for the historical church register digitisation and review platform.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/apply-migrations.mjs",
+    "db:check": "node scripts/check-db.mjs",
+    "prototype": "next dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "^15.1.7",
+    "next-auth": "^5.0.0-beta.32",
+    "pg": "^8.22.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "@types/pg": "^8.20.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "typescript": "^5.7.3"
+  }
+}

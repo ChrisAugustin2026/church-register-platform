@@ -1,0 +1,117 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  annotations:
+    run.googleapis.com/build-enable-automatic-updates: 'false'
+    run.googleapis.com/build-id: acf4b396-2b29-4456-b2cf-fcf92a26988f
+    run.googleapis.com/build-image-uri: asia-south1-docker.pkg.dev/church-register-mvp-budget/cloud-run-source-deploy/church-register-platform
+    run.googleapis.com/build-name: projects/220122764758/locations/asia-south1/builds/acf4b396-2b29-4456-b2cf-fcf92a26988f
+    run.googleapis.com/build-source-location: gs://run-sources-church-register-mvp-budget-asia-south1/services/church-register-platform/1784962130.751993-3da06c90a8584feebf0e6b94ebef4274.zip#1784962137932909
+    run.googleapis.com/ingress: all
+    run.googleapis.com/ingress-status: all
+    run.googleapis.com/maxScale: '20'
+    run.googleapis.com/urls: '["https://church-register-platform-220122764758.asia-south1.run.app","https://church-register-platform-uhijewjh3a-el.a.run.app"]'
+  labels:
+    cloud.googleapis.com/location: asia-south1
+    run.googleapis.com/satisfiesPzs: 'true'
+  name: church-register-platform
+  namespace: '220122764758'
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: '2'
+        run.googleapis.com/client-name: gcloud
+        run.googleapis.com/client-version: 576.0.0
+        run.googleapis.com/cloudsql-instances: church-register-mvp-budget:asia-south1:churchregister2026
+        run.googleapis.com/startup-cpu-boost: 'true'
+      labels:
+        client.knative.dev/nonce: nwazjdsiyt
+        run.googleapis.com/startupProbeType: Default
+    spec:
+      containerConcurrency: 80
+      containers:
+      - env:
+        - name: NODE_ENV
+          value: production
+        - name: AUTH_PROVIDER
+          value: google
+        - name: AUTH_URL
+          value: https://church-register-platform-220122764758.asia-south1.run.app
+        - name: NEXTAUTH_URL
+          value: https://church-register-platform-220122764758.asia-south1.run.app
+        - name: GOOGLE_CLOUD_PROJECT
+          value: church-register-mvp-budget
+        - name: GOOGLE_CLOUD_REGION
+          value: asia-south1
+        - name: CLOUD_SQL_CONNECTION_NAME
+          value: church-register-mvp-budget:asia-south1:churchregister2026
+        - name: DATABASE_SSL
+          value: 'false'
+        - name: GOOGLE_CLIENT_ID
+          value: 220122764758-27jgnb6t8oom07t2k1tem5saohvbit2b.apps.googleusercontent.com
+        - name: ADMIN_EMAILS
+          value: crystalsameelan@gmail.com,jaugustinthangaraj@gmail.com
+        - name: REVIEWER_EMAILS
+          value: crystalsameelan.uk@gmail.com
+        - name: DRIVE_INTAKE_FOLDER_ID
+          value: 1BoCO1-I2d8ZBJTK76sWoIsCXev1XKP3M
+        - name: CLOUD_RUN_SERVICE_ACCOUNT
+          value: 220122764758-compute@developer.gserviceaccount.com
+        - name: PREVIEW_BUCKET_NAME
+          value: church-register-page-previews-220122764758
+        - name: GEMINI_MODEL
+          value: gemini-3.6-flash
+        - name: OPENAI_MODEL
+          value: gpt-4.1
+        - name: ANTHROPIC_MODEL
+          value: claude-sonnet-4-6
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              key: latest
+              name: database-url
+        - name: AUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: latest
+              name: auth-secret
+        - name: GOOGLE_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: latest
+              name: google-client-secret
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: latest
+              name: gemini-api-key
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: latest
+              name: openai-api-key
+        - name: ANTHROPIC_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: latest
+              name: anthropic-api-key
+        image: asia-south1-docker.pkg.dev/church-register-mvp-budget/cloud-run-source-deploy/church-register-platform@sha256:2a5dd58e02de7f1eaf9757fb4754c49e487b65ccce988cd77d6d57f26307fa19
+        ports:
+        - containerPort: 3000
+          name: http1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        startupProbe:
+          failureThreshold: 1
+          periodSeconds: 240
+          tcpSocket:
+            port: 3000
+          timeoutSeconds: 240
+      serviceAccountName: 220122764758-compute@developer.gserviceaccount.com
+      timeoutSeconds: 300
+  traffic:
+  - latestRevision: true
+    percent: 100
